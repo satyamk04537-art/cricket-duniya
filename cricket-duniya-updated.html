@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Duniya | The Home of Cricket</title>
+<style>
+:root{--bg:#090b10;--card:#141821;--text:#f7f7f7;--muted:#a7adba;--yellow:#facc15;--line:#252b36}
+.light{--bg:#f4f5f8;--card:#fff;--text:#171923;--muted:#626978;--line:#e0e3e9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6;transition:.2s}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top{max-width:1200px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--yellow)}.logo span{color:var(--text)}
+nav{display:flex;gap:19px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-weight:bold;font-size:14px}nav a:hover{color:var(--yellow)}
+.actions{display:flex;gap:8px}.btn{background:var(--yellow);color:#111;border:0;padding:10px 15px;border-radius:7px;font-weight:bold}
+.btn.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.container{max-width:1200px;margin:auto;padding:25px 20px}
+.ticker{background:#24200d;color:var(--yellow);padding:10px 20px;font-size:13px}
+.hero{background:linear-gradient(90deg,#080b12 15%,#141c2b 75%,#25200c);border-radius:16px;padding:55px 35px;margin:15px 0 30px;min-height:270px;display:flex;align-items:center}
+.hero-content{max-width:650px}.tag{color:var(--yellow);font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(32px,5vw,55px);line-height:1.15;margin:12px 0}.hero p{color:#c1c8d5;margin-bottom:20px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:35px 0 18px;gap:10px}
+.section-title h2{font-size:24px}.section-title h2:before{content:"";display:inline-block;background:var(--yellow);width:5px;height:24px;margin-right:10px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{width:100%;height:190px;object-fit:cover;display:block}.card-body{padding:16px}
+.category{color:var(--yellow);font-size:11px;font-weight:bold;text-transform:uppercase}
+.card h3{font-size:18px;line-height:1.4;margin:8px 0}.card p{color:var(--muted);font-size:13px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.small{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:20px}
+.filter.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.score{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.score-head{display:flex;justify-content:space-between;margin-bottom:15px}.live{color:#ff5555;font-weight:bold;font-size:12px}
+.teams{display:flex;justify-content:space-between;font-weight:bold;font-size:17px}
+.score p{color:var(--muted);font-size:13px;margin-top:8px}
+.dhoni{background:linear-gradient(120deg,#171b27,#33290b);border:1px solid #66541b;border-radius:14px;padding:30px;margin-top:15px}
+.dhoni h2{font-size:30px;color:var(--yellow)}.dhoni p{color:#d2d2d2;max-width:650px;margin:10px 0 18px}
+.search-box{display:flex;gap:8px;margin-bottom:20px}
+.search-box input{flex:1;min-width:0}
+input,textarea,select{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px}
+textarea{min-height:90px;resize:vertical}
+.admin{background:var(--card);padding:20px;border:1px solid var(--line);border-radius:12px}
+.admin form{display:grid;gap:12px;max-width:650px}.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:35px 20px;margin-top:50px;text-align:center;color:var(--muted)}
+footer strong{color:var(--yellow)}.empty{color:var(--muted);padding:20px;text-align:center;grid-column:1/-1}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.top{justify-content:center}nav{justify-content:center;gap:12px}.hero{padding:35px 22px}}
+@media(max-width:520px){.grid,.score-grid{grid-template-columns:1fr}.card img{height:210px}.section-title h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="logo">🏏 CRICKET <span>DUNIYA</span></div>
+<nav><a href="#home">Home</a><a href="#news">News</a><a href="#scores">Scores</a><a href="#live-api">Live API</a><a href="#ipl">IPL</a><a href="#dhoni">Dhoni</a><a href="#admin">Admin</a></nav>
+<div class="actions"><button class="btn secondary" onclick="toggleTheme()">◐</button><button class="btn" onclick="document.querySelector('#news').scrollIntoView()">Explore</button></div>
+</div></header>
+<div class="ticker">⚡ CRICKET DUNIYA — YOUR DAILY DOSE OF CRICKET NEWS</div>
+<main class="container" id="home">
+<section class="hero"><div class="hero-content">
+<div class="tag">WELCOME TO CRICKET DUNIYA</div><h1>THE WORLD OF<br><span style="color:#facc15">CRICKET</span></h1>
+<p>Your destination for cricket news, match updates, IPL stories and legendary players.</p>
+<button class="btn" onclick="document.querySelector('#news').scrollIntoView()">Read Latest News →</button>
+</div></section>
+<section id="scores"><div class="section-title"><h2>Match Centre</h2><span class="small" id="scoreStatus">LIVE SCORES</span></div>
+<div class="score-grid" id="liveScores"><div class="score"><p>Live scores load when the secure API connection is configured.</p></div></div>
+</section>
+<section id="news"><div class="section-title"><h2>Latest Cricket News</h2><span class="small" id="newsCount"></span></div>
+<div class="search-box"><input id="search" placeholder="Search cricket news..." oninput="renderNews()"></div>
+<div class="filters">
+<button class="filter active" onclick="setFilter('All',this)">All</button><button class="filter" onclick="setFilter('India',this)">India</button><button class="filter" onclick="setFilter('IPL',this)">IPL</button><button class="filter" onclick="setFilter('International',this)">International</button><button class="filter" onclick="setFilter('Records',this)">Records</button>
+</div><div class="grid" id="newsGrid"></div></section>
+
+<section id="live-api">
+ <div class="section-title"><h2>Live Cricket Scores</h2><button class="btn" type="button" onclick="loadLiveScores()">↻ Refresh scores</button></div>
+ <div class="admin">
+  <p style="margin-bottom:10px">Live score connection for Cricket Duniya.</p>
+  <p class="small">The API key must stay on the secure server, never in this public website file. Once the server endpoint is configured, this page will load current matches automatically.</p>
+  <p class="small" style="margin-top:10px">Connection: <b id="apiStatus" style="color:var(--yellow)">Waiting for server setup</b></p>
+  <p class="small" style="margin-top:6px">Scores are supplied by the cricket data provider and may be delayed or unavailable.</p>
+ </div>
+</section>
+
+<section id="ipl"><div class="section-title"><h2>IPL Zone</h2></div><div class="card"><div class="card-body">
+<div class="category">INDIAN PREMIER LEAGUE</div><h3>Welcome to the IPL Zone</h3><p>Explore IPL news, team stories, player profiles and tournament updates here.</p><br>
+<p>Official IPL information: <a style="color:var(--yellow)" href="https://www.iplt20.com/" target="_blank" rel="noopener">Visit IPL Website ↗</a></p>
+</div></div></section>
+<section id="dhoni"><div class="section-title"><h2>Legend's Corner</h2></div><div class="dhoni">
+<div class="tag">SPECIAL FEATURE</div><h2>MS DHONI 🦁</h2><p>Captain Cool. A legendary Indian cricketer known for his leadership, calm approach and unforgettable moments in cricket.</p>
+<button class="btn" onclick="showDhoni()">Explore Dhoni Special →</button>
+<p id="dhoniInfo" class="hidden">Mahendra Singh Dhoni led India to major international trophies and remains one of cricket's most celebrated wicketkeeper-batters.</p>
+</div></section>
+<section id="admin"><div class="section-title"><h2>Admin Dashboard</h2></div><div class="admin">
+<p class="small" style="margin-bottom:15px">Add your own cricket news to this website.</p>
+<form id="newsForm">
+<input id="title" placeholder="News headline" required maxlength="120">
+<select id="category"><option>India</option><option>IPL</option><option>International</option><option>Records</option></select>
+<textarea id="description" placeholder="Write news description..." required maxlength="500"></textarea>
+<input id="image" type="url" placeholder="Image URL (optional)">
+<button class="btn" type="submit">+ Publish News</button>
+</form><p class="small" style="margin-top:12px">Demo admin panel: no login protection. News is saved only in this browser. Do not enter private information.</p>
+</div></section>
+</main>
+<footer><div class="logo">🏏 CRICKET DUNIYA</div><p>The Home of Cricket News</p><p style="margin-top:10px">© <span id="year"></span> Cricket Duniya. All rights reserved.</p><p>Independent cricket news project. Not affiliated with any cricket board or league.</p></footer>
+<script>
+// Set this to the HTTPS URL of your deployed secure Worker endpoint.
+const LIVE_API_URL = "PASTE_YOUR_WORKER_URL_HERE";
+
+function safeText(value, fallback=""){
+  return value === null || value === undefined || value === "" ? fallback : String(value);
+}
+function renderLiveScores(matches){
+  const host=document.getElementById("liveScores");
+  if(!Array.isArray(matches) || matches.length===0){
+    host.innerHTML='<div class="score"><p>No current matches were returned by the provider.</p></div>';
+    return;
+  }
+  host.innerHTML=matches.map(match=>{
+    const teams=Array.isArray(match.teams)?match.teams:[];
+    const score=Array.isArray(match.score)?match.score:[];
+    const teamInfo=Array.isArray(match.teamInfo)?match.teamInfo:[];
+    const innings=score.map(s=>{
+      const inning=safeText(s.inning,"Innings");
+      return `<p><b>${escapeHTML(inning)}:</b> ${escapeHTML(safeText(s.r,"-"))}/${escapeHTML(safeText(s.w,"-"))} · ${escapeHTML(safeText(s.o,"-"))} overs</p>`;
+    }).join("");
+    const status=safeText(match.status, match.matchEnded?"Match ended":"Status unavailable");
+    const title=safeText(match.name, teams.join(" vs ") || "Cricket match");
+    const teamLine=teams.map(t=>escapeHTML(t)).join(" vs ");
+    const state=match.matchStarted && !match.matchEnded ? "● LIVE" : (match.matchEnded ? "● COMPLETED" : "● UPCOMING");
+    return `<article class="score">
+      <div class="score-head"><b>${escapeHTML(title)}</b><span class="live">${state}</span></div>
+      <div class="teams"><span>${teamLine || "Teams not listed"}</span></div>
+      ${innings || '<p>Score not available yet.</p>'}
+      <p>${escapeHTML(status)}</p>
+      <p>${escapeHTML(safeText(match.venue,"Venue not listed"))} · ${escapeHTML(safeText(match.date,"Date not listed"))}</p>
+    </article>`;
+  }).join("");
+}
+async function loadLiveScores(){
+  const status=document.getElementById("apiStatus");
+  const scoreStatus=document.getElementById("scoreStatus");
+  const host=document.getElementById("liveScores");
+  if(LIVE_API_URL==="PASTE_YOUR_WORKER_URL_HERE"){
+    status.textContent="Not connected — add the secure Worker URL first";
+    scoreStatus.textContent="SETUP NEEDED";
+    host.innerHTML='<div class="score"><p>Secure server setup is still needed. No fake scores are shown.</p></div>';
+    return;
+  }
+  status.textContent="Connecting…";
+  scoreStatus.textContent="UPDATING";
+  try{
+    const response=await fetch(LIVE_API_URL,{headers:{"Accept":"application/json"}});
+    if(!response.ok) throw new Error("Server returned HTTP "+response.status);
+    const result=await response.json();
+    if(result.status==="error") throw new Error(result.message || "Provider error");
+    const matches=Array.isArray(result.data)?result.data:[];
+    renderLiveScores(matches);
+    status.textContent="Connected · updated "+new Date().toLocaleTimeString();
+    scoreStatus.textContent="PROVIDER DATA";
+  }catch(error){
+    status.textContent="Could not load scores: "+error.message;
+    scoreStatus.textContent="CONNECTION ERROR";
+    host.innerHTML='<div class="score"><p>Live scores could not be loaded. Check the server URL and API setup.</p></div>';
+  }
+}
+
+const defaultNews=[
+{title:"India's Cricket Journey",category:"India",description:"Follow India's cricket journey, team news and important updates in this dedicated news space.",image:"https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800"},
+{title:"The Excitement of IPL",category:"IPL",description:"A look at the excitement, teams, players and memorable moments of the Indian Premier League.",image:"https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800"},
+{title:"International Cricket",category:"International",description:"Explore cricket stories and updates from teams across the world.",image:"https://images.unsplash.com/photo-1593766827228-8737b417c6a6?w=800"},
+{title:"Records That Inspire",category:"Records",description:"Celebrate memorable cricket performances and achievements from the history of the game.",image:"https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=800"},
+{title:"Team India Spotlight",category:"India",description:"A dedicated space for Indian cricket players, performances and team stories.",image:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800"},
+{title:"IPL Team Stories",category:"IPL",description:"Discover the stories behind teams, players and unforgettable IPL matches.",image:"https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800"}
+];
+let news=[];
+try{const saved=localStorage.getItem("cricketDuniyaNews");news=saved?JSON.parse(saved):defaultNews;if(!Array.isArray(news))news=defaultNews}catch(e){news=defaultNews}
+let currentFilter="All";
+function saveNews(){try{localStorage.setItem("cricketDuniyaNews",JSON.stringify(news))}catch(e){alert("Could not save news on this device.")}}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function renderNews(){
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=news.filter(item=>(currentFilter==="All"||item.category===currentFilter)&&(item.title+" "+item.description+" "+item.category).toLowerCase().includes(query));
+document.getElementById("newsCount").textContent=filtered.length+" STORIES";
+const grid=document.getElementById("newsGrid");
+if(!filtered.length){grid.innerHTML='<div class="empty">No news found. Try another search.</div>';return}
+grid.innerHTML=filtered.map((item,index)=>`<article class="card"><img src="${escapeHTML(item.image||'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800')}" alt="Cricket news image" onerror="this.style.display='none'"><div class="card-body"><div class="category">${escapeHTML(item.category)}</div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p><div class="card-actions"><span class="small">Cricket Duniya</span><button class="btn secondary" onclick="bookmark(${index})">☆ Save</button></div></div></article>`).join("");
+}
+function setFilter(category,button){currentFilter=category;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderNews()}
+function toggleTheme(){document.body.classList.toggle("light")}
+function showDhoni(){document.getElementById("dhoniInfo").classList.toggle("hidden")}
+function bookmark(index){const item=news[index];if(!item)return;let saved=[];try{saved=JSON.parse(localStorage.getItem("cricketBookmarks")||"[]")}catch(e){}if(saved.some(x=>x.title===item.title)){alert("Already bookmarked!")}else{saved.push(item);localStorage.setItem("cricketBookmarks",JSON.stringify(saved));alert("News bookmarked!")}}
+document.getElementById("newsForm").addEventListener("submit",function(e){
+e.preventDefault();const title=document.getElementById("title").value.trim(),category=document.getElementById("category").value,description=document.getElementById("description").value.trim(),image=document.getElementById("image").value.trim();
+if(!title||!description)return;
+news.unshift({title,category,description,image:image||"https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800"});
+saveNews();this.reset();currentFilter="All";document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));document.querySelector(".filter").classList.add("active");document.getElementById("search").value="";renderNews();alert("Your news has been published!");document.getElementById("news").scrollIntoView();
+});
+document.getElementById("year").textContent=new Date().getFullYear();renderNews();loadLiveScores();
+</script>
+</body>
+</html>
